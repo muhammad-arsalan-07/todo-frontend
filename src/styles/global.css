@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+
+  --color-accent: #d9822b;
+  --color-checkbox: #77777a;
+  --color-surface: #f0ebe4;
+  --color-tabbar: #f4f4f4;
+  --color-primary: #7bb8d4;
+  --color-primary-hover: #68a8c6;
+  --color-divider: #b5cdd8;
+  --color-danger: #e59a9a;
+  --color-danger-hover: #d66a6a;
+  --color-ink: #222222;
+  --color-muted: #a9a9a9;
+  --color-tab-inactive: #8a8a8a;
+  --color-placeholder: #9a9a9a;
+
+  --radius-card: 28px;
+  --radius-card-sm: 20px;
+
+  --animate-row-in: row-in 200ms ease-out;
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
