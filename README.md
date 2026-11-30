@@ -1,8 +1,21 @@
 # Frontend — MERN To-Do List
 
-A modern, responsive To-Do List application frontend built with **React 19, TypeScript, Vite, and Tailwind CSS v4**.
+A responsive task management application built with React, TypeScript, and Tailwind CSS. It allows authenticated users to organize Personal and Professional tasks, track progress, and manage their daily activities.
 
-This repository contains the frontend application only. The backend is maintained separately and communicates with the frontend through a REST API.
+## Features
+
+- User registration and login.
+- Secure cookie-based authentication.
+- Personal and Professional task organization.
+- Create, edit, and delete tasks.
+- Mark tasks as completed or pending.
+- Search tasks.
+- Filter tasks by All, Completed, and Pending status.
+- Sort tasks using available sorting options.
+- Drag-and-drop task reordering.
+- Clear completed tasks.
+- Dashboard with task progress overview.
+- Responsive interface for desktop, tablet, and mobile.
 
 ## Tech Stack
 
@@ -12,68 +25,70 @@ This repository contains the frontend application only. The backend is maintaine
 - Tailwind CSS v4
 - Axios
 - React Router
-- dnd-kit (drag and drop)
-- Vitest (testing)
+- dnd-kit
+- Vitest
+
+## Project Structure
+
+```text
+todo-frontend/
+├── docs/
+│   └── PRD.md
+├── public/
+├── src/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+*The structure above highlights the main project areas; additional configuration and source files may exist.*
 
 ## Prerequisites
 
-Before getting started, make sure you have:
-
-- [Node.js](https://nodejs.org/) 20 or later
+- Node.js
 - npm
-- A running instance of the Todo Backend
+- Running instance of the backend API
 
 ## Getting Started
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/muhammad-arsalan-07/todo-frontend.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd todo-frontend
 ```
 
-### 3. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure environment variables
+### 3. Configure Environment Variables
 
-Create a `.env` file from the example:
-
-**macOS / Linux:**
-
-```bash
-cp .env.example .env
-```
-
-**Windows PowerShell:**
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Open `.env` and configure the backend API URL:
+Create a `.env` file in the frontend root directory:
 
 ```env
 VITE_API_BASE_URL=http://localhost:4000/api
 ```
 
-Make sure the backend is running and its configured port matches this URL.
+| Variable | Required | Default |
+|---|---|---|
+| `VITE_API_BASE_URL` | Yes for API connectivity | `http://localhost:4000/api` |
 
-### 5. Start the development server
+Set the URL to the backend API address. For production, configure the production API URL before building the application.
+
+**Note:** Vite embeds environment variables into the frontend bundle at build time. Configure the correct value before running the build command.
+
+### 4. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-The application will be available at:
+The frontend development server is normally available at:
 
 ```text
 http://localhost:5173
@@ -83,156 +98,56 @@ http://localhost:5173
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Runs TypeScript checks and creates a production build |
-| `npm run preview` | Serves the production build locally |
-| `npm run typecheck` | Checks TypeScript types |
-| `npm run lint` | Runs ESLint |
-| `npm run format` | Formats the code |
-| `npm run test` | Runs tests with Vitest |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the production application |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run lint checks |
+| `npm test` | Run tests |
+| `npm run test:watch` | Run tests in watch mode |
 
-## Environment Configuration
+## Backend Integration
 
-| Variable | Description | Example |
-|---|---|---|
-| `VITE_API_BASE_URL` | Base URL of the backend REST API | `http://localhost:4000/api` |
+The frontend communicates with a separate Express REST API.
 
-The API base URL is configured centrally in:
-
-```text
-src/services/api.ts
-```
-
-**Important:** Vite embeds `VITE_*` environment variables into the frontend at build time. If you change environment variables, restart the development server or rebuild the application.
-
-## Production Build
-
-To create an optimized production build:
-
-```bash
-npm run build
-```
-
-The generated files will be available in the `dist/` directory.
-
-To preview the production build locally:
-
-```bash
-npm run preview
-```
-
-The preview server normally runs at:
-
-```text
-http://localhost:4173
-```
-
-Make sure the backend allows the frontend origin through its CORS configuration.
-
-For production deployment, configure `VITE_API_BASE_URL` with your production backend API URL before running the build.
-
-## Features
-
-### Authentication
-
-- User registration and login
-- Session management using HTTP-only cookies
-- Protected routes
-- Automatic handling of unauthorized API responses
-
-### Task Management
-
-- Create, edit, complete, and delete tasks
-- Separate Personal and Professional task lists
-- Clear completed tasks
-- Set due dates for tasks
-
-### Search, Filters, and Sorting
-
-- Debounced task search
-- Filter tasks by All, Pending, and Completed
-- Multiple sorting options
-- Reset search, status, and sorting preferences
-
-### Drag and Drop
-
-- Reorder tasks using drag and drop
-- Mouse, touch, and keyboard support
-- Task reordering is available when using My order sorting, with no active search and the All status filter
-
-### Dashboard
-
-- Overview of task statistics
-- Task counts and progress information
-
-## Application Routes
-
-| Route | Description | Access |
-|---|---|---|
-| `/signup` | User registration | Public |
-| `/login` | User login | Public |
-| `/` | Personal and Professional task lists | Protected |
-| `/dashboard` | Task statistics and overview | Protected |
+- API communication is handled using Axios.
+- The API base URL is configured through `VITE_API_BASE_URL`.
+- HTTP-only cookie authentication is supported through credential-enabled requests.
+- The backend is responsible for authentication, authorization, validation, and persistent data storage.
 
 ## Authentication and Security
 
-The frontend uses HTTP-only cookies for authentication.
-
-- Authentication tokens are not stored in `localStorage` or `sessionStorage`.
-- The frontend does not read authentication tokens directly.
-- Axios requests use `withCredentials: true` to send cookies.
-- The backend manages authentication and session validation.
-- Unauthorized API responses are handled globally and redirect users to the login page.
-
-For production, the backend should use secure cookies over HTTPS. Secure cookies will not normally be sent over plain HTTP, so production deployments must use HTTPS.
-
-## Styling
-
-The application uses **Tailwind CSS v4** with the Vite plugin.
-
-- Global styles and design tokens are maintained in `src/styles/global.css`.
-- Component styling primarily uses Tailwind utility classes.
-- No separate Tailwind configuration or PostCSS configuration is required.
+- Authentication is handled by the backend.
+- JWT authentication uses HTTP-only cookies.
+- The frontend sends credentials with relevant API requests.
+- Authentication secrets must never be stored in frontend environment variables.
+- Production deployments should use HTTPS.
 
 ## Testing
 
-Run frontend tests using:
+Run the frontend test suite using:
 
 ```bash
-npm run test
+npm test
 ```
 
-The frontend tests cover utility and other frontend-specific behavior. API and backend behavior are tested in the backend repository.
+For watch mode:
 
-## Troubleshooting
+```bash
+npm run test:watch
+```
 
-### 1. API Connection Errors
+## Documentation
 
-- Make sure the backend server is running.
-- Verify `VITE_API_BASE_URL` in your `.env` file.
-- Confirm that the API URL ends with `/api`.
+For detailed product requirements, application functionality, user interactions, and frontend behavior, see:
 
-### 2. CORS Errors
+- [Frontend Product Requirements Document (PRD)](./docs/PRD.md)
 
-- Check the backend's `CLIENT_ORIGIN` configuration.
-- Make sure the frontend origin is allowed.
-- For local development, the frontend normally runs on port `5173`.
-- For preview builds, the default port is `4173`.
+## Project Status
 
-### 3. Login or Session Issues
+**Completed**
 
-- Check that the backend is running and authentication cookies are enabled.
-- Verify that Axios requests include credentials.
-- Check the backend cookie configuration, especially when using HTTPS or a production domain.
+The frontend application is implemented and ready to run with the corresponding backend API.
 
-### 4. Drag-and-Drop Handles Are Not Visible
+## License
 
-Task reordering is only available when:
-
-- Sorting is set to My order.
-- No search query is active.
-- Status is set to All.
-
-## Project Notes
-
-This repository is responsible only for the frontend application. Backend APIs, database operations, authentication validation, and server-side business logic are maintained separately.
+This project is provided for evaluation and demonstration purposes.
